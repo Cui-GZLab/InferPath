@@ -39,8 +39,10 @@ CellChat and nichenetr are optional at installation time so that the integration
 
 ```r
 remotes::install_github("sqjin/CellChat@v1.5.0")
-remotes::install_github("saeyslab/nichenetr")
+remotes::install_github("saeyslab/nichenetr@v2.0.0")
 ```
+
+The manuscript analyses used **CellChat v1.5.0**, **nichenetr v2.0.0**, **pySCENIC v0.12.0**, and **AUCell v1.16.0**. The nichenetr package version is distinct from the version of the NicheNet prior matrix below.
 
 ## NicheNet prior model
 
@@ -161,16 +163,18 @@ The validation script accepts the source root as its first command-line argument
 
 ## Manuscript material
 
-Revised Methods and a draft response to Reviewer 14 are included under `inst/manuscript/`. Bracketed version fields must be completed using the environment that generated the manuscript results.
+Revised Methods and a draft response to Reviewer 14 are included under `inst/manuscript/`. The Methods section records all component versions, analysis parameters, the NicheNet prior-matrix provenance, and the InferPath software DOI.
 
-## Release checklist
+## Citation and software archive
 
-Before a public GitHub release:
+If you use InferPath, please cite the archived software release:
 
-1. confirm the maintainer, repository URL, and component versions recorded in `DESCRIPTION` and the manuscript text;
-2. create the `Cui-GZLab/InferPath` repository if it does not yet exist;
-3. run `R CMD check --as-cran` and the E5.5 validation;
-4. tag `v0.1.0` and attach the source tarball built by `R CMD build`.
+> Cui, G. (2026). *InferPath: Formal Integration of Ligand-Receptor-Target-Regulon Evidence Paths* (R package version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25404368
+
+- GitHub release: [InferPath v0.1.0](https://github.com/Cui-GZLab/InferPath/releases/tag/v0.1.0)
+- Zenodo archive: [10.5281/zenodo.25404368](https://doi.org/10.5281/zenodo.25404368)
+
+The same citation is available within R through `citation("InferPath")`.
 
 ## License
 

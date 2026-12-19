@@ -2,8 +2,9 @@ Package: InferPath
 Type: Package
 Title: Formal Integration of Ligand-Receptor-Target-Regulon Evidence Paths
 Version: 0.1.0
-Authors@R: person("Guizhong", "Cui", role = c("aut", "cre"), email = "cui_guizhong@gzlab.ac.cn")
-URL: https://github.com/Cui-GZLab/InferPath
+Authors@R: person("Guizhong", "Cui", role = c("aut", "cre"), email = "cui_guizhong@gzlab.ac.cn", comment = c(ORCID = "0000-0001-6394-2773"))
+URL: https://github.com/Cui-GZLab/InferPath,
+    https://doi.org/10.5281/zenodo.25404368
 BugReports: https://github.com/Cui-GZLab/InferPath/issues
 Description: InferPath integrates CellChat ligand-receptor communication,
     NicheNet ligand activity and ligand-target regulatory potential, and
@@ -29,12 +30,12 @@ Suggests:
     CellChat (>= 1.5.0),
     future,
     knitr,
-    nichenetr,
+    nichenetr (>= 2.0.0),
     rmarkdown,
     testthat (>= 3.0.0)
 Remotes:
     sqjin/CellChat@v1.5.0,
-    saeyslab/nichenetr
+    saeyslab/nichenetr@v2.0.0
 Config/testthat/edition: 3
 LazyData: true
 VignetteBuilder: knitr

@@ -1,0 +1,15 @@
+citHeader("To cite InferPath in publications use:")
+
+bibentry(
+  bibtype = "Misc",
+  author = person(
+    "Guizhong", "Cui",
+    comment = c(ORCID = "0000-0001-6394-2773")
+  ),
+  title = "InferPath: Formal Integration of Ligand-Receptor-Target-Regulon Evidence Paths",
+  year = 2026,
+  note = "R package version 0.1.0, Zenodo software archive",
+  publisher = "Zenodo",
+  doi = "10.5281/zenodo.25404368",
+  url = "https://doi.org/10.5281/zenodo.25404368"
+)
