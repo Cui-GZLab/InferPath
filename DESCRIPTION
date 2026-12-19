@@ -1,0 +1,40 @@
+Package: InferPath
+Type: Package
+Title: Formal Integration of Ligand-Receptor-Target-Regulon Evidence Paths
+Version: 0.1.0
+Authors@R: person("Guizhong", "Cui", role = c("aut", "cre"), email = "cui_guizhong@gzlab.ac.cn")
+URL: https://github.com/Cui-GZLab/InferPath
+BugReports: https://github.com/Cui-GZLab/InferPath/issues
+Description: InferPath integrates CellChat ligand-receptor communication,
+    NicheNet ligand activity and ligand-target regulatory potential, and
+    pySCENIC regulon structure and activity into directed ligand-receptor-
+    target-regulon evidence paths. It provides explicit input contracts,
+    deterministic filtering rules, evidence-specific scores, reproducible
+    parameter records, layered network visualisation, and standard tables for
+    every inferred path. CellChat and NicheNet provide component scores;
+    InferPath defines the cross-resource integration and filtering algorithm
+    without imposing an arbitrary composite score across evidence types.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Depends: R (>= 4.1.0)
+Imports:
+    ggplot2 (>= 3.4.0),
+    grid,
+    methods,
+    stats,
+    utils
+Suggests:
+    CellChat (>= 1.5.0),
+    future,
+    knitr,
+    nichenetr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+Remotes:
+    sqjin/CellChat@v1.5.0,
+    saeyslab/nichenetr
+Config/testthat/edition: 3
+LazyData: true
+VignetteBuilder: knitr

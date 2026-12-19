@@ -1,0 +1,60 @@
+---
+title: "InferPath: evidence-path integration"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{InferPath: evidence-path integration}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(InferPath)
+data(inferpath_example)
+```
+
+## Formal output
+
+InferPath joins three evidence layers and preserves their native scores. It does not treat CellChat probabilities, NicheNet regulatory potentials, and AUCell activities as interchangeable quantities.
+
+```{r integration}
+integrated <- integrate_regulons(
+  inferpath_example$active_matrix,
+  inferpath_example$regulons,
+  inferpath_example$regulon_auc,
+  target_samples = c("t1", "t2", "t3"),
+  stage = "E5.5",
+  filter = FALSE
+)
+
+paths <- build_signal_paths(
+  inferpath_example$lr_pairs,
+  inferpath_example$active_matrix,
+  inferpath_example$ligand_activities,
+  integrated$selected_pairs,
+  source_domain = "S",
+  target_domain = "T"
+)
+paths
+```
+
+## Network display
+
+```{r network, fig.width=9, fig.height=5}
+plot_signal_paths(paths)
+```
+
+## Expression preprocessing
+
+The default stage-level filter retains genes with log2(TPM + 1) > 1 in at least two samples.
+
+```{r preprocessing}
+expression_log <- preprocess_expression(inferpath_example$expression)
+background <- get_background_genes(
+  expression_log,
+  target_samples = c("t1", "t2", "t3")
+)
+background
+```
+
+For full analyses, `infer_path()` additionally requires CellChat, nichenetr, the NicheNet prior matrix, pySCENIC regulons, and their AUCell matrix. See the README for the complete call and all default parameters.
